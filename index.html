@@ -1694,24 +1694,28 @@
   </div>
 
 
-<script>
-function switchTab(btn, tabId) {
-  // 버튼 active 상태
-  const btnGroup = btn.closest('.tab-group');
-  btnGroup.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  // 탭 패널 전환
-  const section = btn.closest('.section');
-  section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  section.querySelector('#' + tabId).classList.add('active');
-}
-
-// 이벤트 썸네일 이미지 로드
-document.querySelectorAll('.event-thumb[data-idx]').forEach(function(img) {
-  // src가 이미 base64로 세팅된 경우 스킵
-  if (img.src && img.src.startsWith('data:image/png;base64,')) return;
-});
-</script>
 
 <div class="page-footer">
+  강남언니 CPC 광고 스터디 · 리투오 태그 분석 · 2026.06.22
+</div>
+
+<script>
+function switchTab(btn, tabId) {
+  // 버튼 그룹은 .tabs 클래스
+  var btnGroup = btn.closest('.tabs');
+  if (btnGroup) {
+    btnGroup.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  }
+  btn.classList.add('active');
+
+  // 탭 패널은 .tabs의 부모(.section 또는 상위 div)에서 찾기
+  var container = btn.closest('.section') || btn.parentElement.parentElement;
+  if (container) {
+    container.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    var target = container.querySelector('#' + tabId);
+    if (target) target.classList.add('active');
+  }
+}
+</script>
+</body>
+</html>
