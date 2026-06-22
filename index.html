@@ -1694,4 +1694,24 @@
   </div>
 
 
+<script>
+function switchTab(btn, tabId) {
+  // 버튼 active 상태
+  const btnGroup = btn.closest('.tab-group');
+  btnGroup.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // 탭 패널 전환
+  const section = btn.closest('.section');
+  section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  section.querySelector('#' + tabId).classList.add('active');
+}
+
+// 이벤트 썸네일 이미지 로드
+document.querySelectorAll('.event-thumb[data-idx]').forEach(function(img) {
+  // src가 이미 base64로 세팅된 경우 스킵
+  if (img.src && img.src.startsWith('data:image/png;base64,')) return;
+});
+</script>
+
 <div class="page-footer">
